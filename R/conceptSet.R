@@ -556,6 +556,10 @@ setMethod("getConceptSetDetails", "ConceptSet", function(x, con, vocabularyDatab
 
   ids <- purrr::map_int(x@Expression, ~.@Concept@concept_id)
 
+  if (length(ids) == 0) {
+    return(x)
+  }
+
   sql <- "SELECT * FROM @schema.concept WHERE concept_id IN (@ids);" |>
     SqlRender::render(schema = vocabularyDatabaseSchema, ids = ids) |>
     SqlRender::translate(targetDialect = DatabaseConnector::dbms(con))
