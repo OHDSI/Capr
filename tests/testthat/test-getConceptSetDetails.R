@@ -81,3 +81,21 @@ test_that("getConceptSetDetails(Cohort) hydrates with a real vocab (Eunomia)", {
   expect_true(nchar(concept@concept_name) > 0)
   expect_true(concept@domain_id != "")
 })
+
+test_that("getConceptSetDetails returns an empty concept set without running a query", {
+  testthat::local_mocked_bindings(
+    dbIsValid = function(...) TRUE,
+    dbGetQuery = function(...) stop("should not be called"),
+    .package = "DBI"
+  )
+  testthat::local_mocked_bindings(
+    dbms = function(...) "postgresql",
+    .package = "DatabaseConnector"
+  )
+
+  empty <- cs(c(), name = "empty")
+  expect_identical(getConceptSetDetails(empty, con = NULL, vocabularyDatabaseSchema = "main"), empty)
+
+  cd <- cohort(entry(conditionOccurrence(empty)))
+  expect_identical(getConceptSetDetails(cd, con = NULL, vocabularyDatabaseSchema = "main"), cd)
+})
