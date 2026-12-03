@@ -791,9 +791,12 @@ periodLength <- function(op) {
 #' @export
 episodeNumber <- function(op) {
   check <- all(grepl("opAttribute", methods::is(op)))
-  if (!check) stop("Input must be an opAttributeNumeric or opAttributeInteger.")
-  methods::new("opAttributeInteger", name = "EpisodeNumber", op = op@op,
-               value = as.integer(op@value), extent = as.integer(op@extent))
+  if (check) {
+    methods::new("opAttributeInteger", name = "EpisodeNumber", op = op@op,
+                 value = as.integer(op@value), extent = as.integer(op@extent))
+  } else {
+    stop("Input must be an opAttributeNumeric or opAttributeInteger.")
+  }
 }
 
 #' Dose value attribute for DoseEra
@@ -962,9 +965,12 @@ endDate <- function(op, type = "occurrence") {
 #' @export
 episodeStartDate <- function(op) {
   check <- all(grepl("opAttribute(Date|Super)", methods::is(op)))
-  if (!check) stop("Input must be an opAttributeDate.")
-  methods::new("opAttributeDate", name = "EpisodeStartDate", op = op@op,
-               value = op@value, extent = op@extent)
+  if (check) {
+    methods::new("opAttributeDate", name = "EpisodeStartDate", op = op@op,
+                 value = op@value, extent = op@extent)
+  } else {
+    stop("Input must be an opAttributeDate.")
+  }
 }
 
 #' Episode end date attribute
@@ -973,9 +979,12 @@ episodeStartDate <- function(op) {
 #' @export
 episodeEndDate <- function(op) {
   check <- all(grepl("opAttribute(Date|Super)", methods::is(op)))
-  if (!check) stop("Input must be an opAttributeDate.")
-  methods::new("opAttributeDate", name = "EpisodeEndDate", op = op@op,
-               value = op@value, extent = op@extent)
+  if (check) {
+    methods::new("opAttributeDate", name = "EpisodeEndDate", op = op@op,
+                 value = op@value, extent = op@extent)
+  } else {
+    stop("Input must be an opAttributeDate.")
+  }
 }
 
 #' Custom era start date attribute
@@ -984,9 +993,12 @@ episodeEndDate <- function(op) {
 #' @export
 customEraStartDate <- function(op) {
   check <- all(grepl("opAttribute(Date|Super)", methods::is(op)))
-  if (!check) stop("Input must be an opAttributeDate.")
-  methods::new("opAttributeDate", name = "StartDate", op = op@op,
-               value = op@value, extent = op@extent)
+  if (check) {
+    methods::new("opAttributeDate", name = "StartDate", op = op@op,
+                 value = op@value, extent = op@extent)
+  } else {
+    stop("Input must be an opAttributeDate.")
+  }
 }
 
 #' Custom era end date attribute
@@ -995,9 +1007,12 @@ customEraStartDate <- function(op) {
 #' @export
 customEraEndDate <- function(op) {
   check <- all(grepl("opAttribute(Date|Super)", methods::is(op)))
-  if (!check) stop("Input must be an opAttributeDate.")
-  methods::new("opAttributeDate", name = "EndDate", op = op@op,
-               value = op@value, extent = op@extent)
+  if (check) {
+    methods::new("opAttributeDate", name = "EndDate", op = op@op,
+                 value = op@value, extent = op@extent)
+  } else {
+    stop("Input must be an opAttributeDate.")
+  }
 }
 
 #' Custom era duration attribute
@@ -1006,9 +1021,12 @@ customEraEndDate <- function(op) {
 #' @export
 customEraDuration <- function(op) {
   check <- all(grepl("opAttribute", methods::is(op)))
-  if (!check) stop("Input must be an opAttributeNumeric or opAttributeInteger.")
-  methods::new("opAttributeInteger", name = "Duration", op = op@op,
-               value = as.integer(op@value), extent = as.integer(op@extent))
+  if (check) {
+    methods::new("opAttributeInteger", name = "Duration", op = op@op,
+                 value = as.integer(op@value), extent = as.integer(op@extent))
+  } else {
+    stop("Input must be an opAttributeNumeric or opAttributeInteger.")
+  }
 }
 
 # Coercion ------------
