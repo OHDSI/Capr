@@ -4,6 +4,7 @@
 - Add `episode()` and Episode attributes (`episodeStartDate()`, `episodeEndDate()`, `episodeNumber()`, `episodeTypeCS()`, `episodeObjectConceptCS()`) for Circe's CDM 5.4 `episode` criteria.
 - Add `jsonToCapr()` support for Episode criteria.
 - Add `customEra()` and CustomEra attributes (`criteriaList()`, `customEraGapDays()`, `customEraStartDate()`, `customEraEndDate()`, `customEraDuration()`) for new Circe CustomEra criteria; add `jsonToCapr()` support.
+- Require `CirceR (>= 1.4.0)`, which bundles Circe 1.14.2 and provides the `Episode` and `CustomEra` criteria support needed to generate SQL from these cohorts.
 
 Capr 3.0.0
 ==================

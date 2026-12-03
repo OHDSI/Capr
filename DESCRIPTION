@@ -38,7 +38,7 @@ Imports:
     DBI,
     DatabaseConnector,
     SqlRender,
-    CirceR,
+    CirceR (>= 1.4.0),
     jsonvalidate
 Suggests:
     testthat (>= 3.0.0),
